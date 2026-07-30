@@ -1,0 +1,21 @@
+# Build and publish output
+**/bin/
+**/obj/
+publish/
+artifacts/
+
+# Local IDE settings
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+
+# ROM files are never part of this repository
+*.nes
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini

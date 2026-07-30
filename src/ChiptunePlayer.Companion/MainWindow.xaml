@@ -1,0 +1,296 @@
+<Window x:Class="ChiptunePlayer.Companion.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Just Famicom Companion"
+        Width="720"
+        Height="920"
+        MinWidth="560"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackground}"
+        Foreground="White"
+        AllowDrop="True"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  PanningMode="VerticalOnly">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <DockPanel>
+                    <Button x:Name="LanguageButton"
+                            DockPanel.Dock="Right"
+                            Padding="12,5"
+                            Content="日本語"
+                            Click="Language_Click"/>
+                    <TextBlock Text="Just Famicom Companion"
+                               VerticalAlignment="Center"
+                               FontSize="28"
+                               FontWeight="SemiBold"/>
+                </DockPanel>
+                <StackPanel Margin="0,18,0,0" Orientation="Horizontal">
+                    <Ellipse x:Name="ServerIndicator"
+                             Width="12"
+                             Height="12"
+                             Margin="0,2,9,0"
+                             Fill="#E7B65A"/>
+                    <TextBlock x:Name="ServerStatusText"
+                               Text="Starting local server..."
+                               FontSize="15"/>
+                </StackPanel>
+                <DockPanel Margin="0,10,0,0">
+                    <Button x:Name="CopyUrlButton"
+                            DockPanel.Dock="Right"
+                            Margin="12,0,0,0"
+                            Padding="12,5"
+                            Content="Copy URL"
+                            Click="CopyUrl_Click"/>
+                    <TextBox x:Name="ServerUrlText"
+                             Text="http://127.0.0.1:8000/game.nes"
+                             IsReadOnly="True"
+                             FontFamily="Consolas"
+                             FontSize="14"
+                             Foreground="#D7E2F0"
+                             Background="#0B0E13"
+                             BorderBrush="#354052"
+                             Padding="8,6"/>
+                </DockPanel>
+            </StackPanel>
+
+            <Border Grid.Row="1"
+                    Margin="0,24,0,20"
+                    Height="160"
+                    Background="{StaticResource PanelBackground}"
+                    BorderBrush="#465268"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock x:Name="DropRomText"
+                               Text="Drop a .nes file here"
+                               HorizontalAlignment="Center"
+                               FontSize="21"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="OrText"
+                               Text="or"
+                               Margin="0,8"
+                               HorizontalAlignment="Center"
+                               Foreground="{StaticResource SecondaryText}"/>
+                    <Button x:Name="SelectRomButton"
+                            Content="Select ROM"
+                            Click="SelectRom_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2"
+                    MinHeight="160"
+                    Background="{StaticResource PanelBackground}"
+                    CornerRadius="8"
+                    Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="RomNameText"
+                               Text="No ROM selected"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="CompatibilityText"
+                               Grid.Row="1"
+                               Margin="0,10,0,0"
+                               Text="Select a local iNES ROM to make it available to VRChat."
+                               Foreground="{StaticResource SecondaryText}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="RomDetailsText"
+                               Grid.Row="2"
+                               Margin="0,13,0,0"
+                               FontFamily="Consolas"
+                               Foreground="#D7E2F0"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="HashText"
+                               Grid.Row="3"
+                               Margin="0,9,0,0"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               Foreground="{StaticResource SecondaryText}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="LastRequestText"
+                               Grid.Row="4"
+                               Margin="0,18,0,0"
+                               VerticalAlignment="Bottom"
+                               Text="Last request: none"
+                               Foreground="{StaticResource SecondaryText}"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Margin="0,20,0,0"
+                    Background="{StaticResource PanelBackground}"
+                    CornerRadius="8"
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock x:Name="TutorialTitleText"
+                               Text="LOAD A LOCAL ROM"
+                               FontSize="19"
+                               FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TutorialSubtitleText"
+                               Margin="0,6,0,0"
+                               Foreground="{StaticResource SecondaryText}"
+                               Text="Follow these steps in order."
+                               TextWrapping="Wrap"/>
+
+                    <Border Margin="0,16,0,2"
+                            Padding="14,11"
+                            Background="#152536"
+                            BorderBrush="#31587C"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PrerequisiteLabelText"
+                                       Text="PREREQUISITE"
+                                       Margin="0,2,12,0"
+                                       Foreground="#73B7FF"
+                                       FontSize="12"
+                                       FontWeight="Bold"/>
+                            <TextBlock x:Name="PrerequisiteText"
+                                       Grid.Column="1"
+                                       Text="Enable “Allow Untrusted URLs” in VRChat. Localhost downloads are blocked without it."
+                                       TextWrapping="Wrap"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28"
+                                CornerRadius="14" Background="#2B3443">
+                            <TextBlock Text="1" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="Step1LabelText"
+                                   Grid.Column="1" Text="COMPANION"
+                                   Margin="10,5,12,0"
+                                   Foreground="{StaticResource Accent}"
+                                   FontSize="12" FontWeight="Bold"/>
+                        <TextBlock x:Name="Step1Text"
+                                   Grid.Column="2"
+                                   Text="Select or drop a .nes file. Wait until “Compatible and ready to serve” appears."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28"
+                                CornerRadius="14" Background="#2B3443">
+                            <TextBlock Text="2" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="Step2LabelText"
+                                   Grid.Column="1" Text="WORLD"
+                                   Margin="10,5,12,0"
+                                   Foreground="#C4A7FF"
+                                   FontSize="12" FontWeight="Bold"/>
+                        <TextBlock x:Name="Step2Text"
+                                   Grid.Column="2"
+                                   Text="Insert “Blank Cartridge” into the console for “Just Famicom”. The “BLANK CARTRIDGE CONFIG” panel will appear."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28"
+                                CornerRadius="14" Background="#2B3443">
+                            <TextBlock Text="3" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="Step3LabelText"
+                                   Grid.Column="1" Text="COMPANION"
+                                   Margin="10,5,12,0"
+                                   Foreground="{StaticResource Accent}"
+                                   FontSize="12" FontWeight="Bold"/>
+                        <TextBlock x:Name="Step3Text"
+                                   Grid.Column="2"
+                                   Text="Click Copy URL."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28"
+                                CornerRadius="14" Background="#2B3443">
+                            <TextBlock Text="4" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="Step4LabelText"
+                                   Grid.Column="1" Text="WORLD"
+                                   Margin="10,5,12,0"
+                                   Foreground="#C4A7FF"
+                                   FontSize="12" FontWeight="Bold"/>
+                        <TextBlock x:Name="Step4Text"
+                                   Grid.Column="2"
+                                   Text="Paste the URL, then interact with the console to start the game."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+
+                    <Grid Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="28" Height="28"
+                                CornerRadius="14" Background="#2B3443">
+                            <TextBlock Text="5" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="Step5LabelText"
+                                   Grid.Column="1" Text="COMPANION"
+                                   Margin="10,5,12,0"
+                                   Foreground="{StaticResource Accent}"
+                                   FontSize="12" FontWeight="Bold"/>
+                        <TextBlock x:Name="Step5Text"
+                                   Grid.Column="2"
+                                   Text="Once the game starts, you can close this app."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>

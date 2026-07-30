@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>just-famicom-companion</AssemblyName>
+    <RootNamespace>ChiptunePlayer.Companion</RootNamespace>
+    <Product>Just Famicom Companion</Product>
+    <AssemblyTitle>Just Famicom Companion</AssemblyTitle>
+    <Description>Local ROM companion for Just Famicom.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChiptunePlayer.Companion.Core\ChiptunePlayer.Companion.Core.csproj" />
+  </ItemGroup>
+</Project>

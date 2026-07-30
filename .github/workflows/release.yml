@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test ROM inspection and loopback server
+        run: dotnet run --project .\tests\ChiptunePlayer.Companion.Tests\ChiptunePlayer.Companion.Tests.csproj -c Release
+
+      - name: Test localization and clipboard contention
+        run: dotnet run --project .\tests\ChiptunePlayer.Companion.ClipboardTests\ChiptunePlayer.Companion.ClipboardTests.csproj -c Release
+
+      - name: Publish standalone executable
+        run: >
+          dotnet publish .\src\ChiptunePlayer.Companion\ChiptunePlayer.Companion.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          -o .\artifacts
+
+      - name: Create SHA-256 checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath .\artifacts\just-famicom-companion.exe).Hash.ToLowerInvariant()
+          "$hash  just-famicom-companion.exe" | Set-Content -Encoding ascii -LiteralPath .\artifacts\just-famicom-companion.exe.sha256
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: just-famicom-companion-win-x64
+          path: |
+            artifacts/just-famicom-companion.exe
+            artifacts/just-famicom-companion.exe.sha256
+          if-no-files-found: error
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create $env:GITHUB_REF_NAME
+          .\artifacts\just-famicom-companion.exe
+          .\artifacts\just-famicom-companion.exe.sha256
+          --title $env:GITHUB_REF_NAME
+          --generate-notes

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build application
+        run: dotnet build .\src\ChiptunePlayer.Companion\ChiptunePlayer.Companion.csproj -c Release
+
+      - name: Test ROM inspection and loopback server
+        run: dotnet run --project .\tests\ChiptunePlayer.Companion.Tests\ChiptunePlayer.Companion.Tests.csproj -c Release
+
+      - name: Test localization and clipboard contention
+        run: dotnet run --project .\tests\ChiptunePlayer.Companion.ClipboardTests\ChiptunePlayer.Companion.ClipboardTests.csproj -c Release
