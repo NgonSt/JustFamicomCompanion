@@ -5,6 +5,12 @@ Just Famicom console in VRChat over loopback HTTP.
 
 The app listens only on `127.0.0.1`. It does not upload or bundle ROM files.
 
+## Development notice
+
+OpenAI Codex is used to assist with coding and development of this project.
+Changes suggested or generated with Codex are reviewed and maintained by the
+repository owner.
+
 ## Download
 
 Download `just-famicom-companion.exe` from the repository's **Releases** page.
