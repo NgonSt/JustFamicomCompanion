@@ -39,14 +39,30 @@ public static class RomInspector
 
         int flags6 = data[6];
         int flags7 = data[7];
-        if ((flags7 & 0x0c) == 0x08)
-            return Failure(fileName, length, "NES 2.0 is not supported.");
 
         int prgBanks = data[4];
         int chrBanks = data[5];
         int mapper = (flags6 >> 4) | (flags7 & 0xf0);
         bool hasTrainer = (flags6 & 0x04) != 0;
         bool hasBattery = (flags6 & 0x02) != 0;
+
+        // Mirrors NesCart.LoadBytes: NES 2.0 adds mapper bits 8-11, the
+        // submapper and PRG/CHR size MSBs. Other NES 2.0 fields are ignored.
+        if ((flags7 & 0x0c) == 0x08)
+        {
+            mapper |= (data[8] & 0x0f) << 8;
+            int submapper = data[8] >> 4;
+            int prgMsb = data[9] & 0x0f;
+            int chrMsb = data[9] >> 4;
+            if (prgMsb == 0x0f || chrMsb == 0x0f)
+                return Failure(fileName, length, "Unsupported NES 2.0 header.");
+            prgBanks |= prgMsb << 8;
+            chrBanks |= chrMsb << 8;
+            if (mapper == 4 && submapper == 1)
+                return Failure(
+                    fileName, length, "MMC6 is not supported.",
+                    mapper, prgBanks, chrBanks, hasTrainer, hasBattery);
+        }
 
         if (mapper is < 0 or > 4)
             return Failure(

@@ -388,8 +388,10 @@ public partial class MainWindow : Window
                 "ROMが2 MiBを超えています。",
             "Invalid iNES header." =>
                 "iNESヘッダーが無効です。",
-            "NES 2.0 is not supported." =>
-                "NES 2.0には対応していません。",
+            "Unsupported NES 2.0 header." =>
+                "このNES 2.0ヘッダーには対応していません。",
+            "MMC6 is not supported." =>
+                "MMC6には対応していません。",
             "PRG/CHR size is not supported." =>
                 "このPRG/CHRサイズには対応していません。",
             "ROM data is shorter than its iNES header declares." =>

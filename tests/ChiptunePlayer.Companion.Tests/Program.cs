@@ -42,8 +42,36 @@ static void TestInspector()
 
     byte[] nes2 = BuildNrom();
     nes2[7] = 0x08;
-    Require(!RomInspector.Inspect(nes2, "nes2.nes").IsCompatible,
-        "NES 2.0 was accepted.");
+    RomInspectionResult nes2Result = RomInspector.Inspect(nes2, "nes2.nes");
+    Require(nes2Result.IsCompatible, nes2Result.Error);
+    Require(nes2Result.Mapper == 0 && nes2Result.PrgBanks == 1 && nes2Result.ChrBanks == 1,
+        "NES 2.0 NROM metadata was parsed incorrectly.");
+
+    byte[] nes2Mapper258 = BuildNrom();
+    nes2Mapper258[6] = 0x20;
+    nes2Mapper258[7] = 0x08;
+    nes2Mapper258[8] = 0x01;
+    Require(!RomInspector.Inspect(nes2Mapper258, "mapper258.nes").IsCompatible,
+        "NES 2.0 mapper 258 was accepted as mapper 2.");
+
+    byte[] mmc6 = BuildNrom(8, 8);
+    mmc6[6] = 0x40;
+    mmc6[7] = 0x08;
+    mmc6[8] = 0x10;
+    Require(RomInspector.Inspect(mmc6, "mmc6.nes").Error == "MMC6 is not supported.",
+        "NES 2.0 MMC6 was accepted.");
+
+    byte[] exponent = BuildNrom();
+    exponent[7] = 0x08;
+    exponent[9] = 0x0f;
+    Require(RomInspector.Inspect(exponent, "exponent.nes").Error == "Unsupported NES 2.0 header.",
+        "NES 2.0 exponent size was accepted.");
+
+    byte[] largePrg = BuildNrom();
+    largePrg[7] = 0x08;
+    largePrg[9] = 0x01;
+    Require(!RomInspector.Inspect(largePrg, "large-prg.nes").IsCompatible,
+        "NES 2.0 PRG size MSB was ignored.");
 
     byte[] mapper5 = BuildNrom();
     mapper5[6] = 0x50;
